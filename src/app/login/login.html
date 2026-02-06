@@ -1,0 +1,16 @@
+<div class="container">
+  <form [formGroup]="authGroup" (ngSubmit)="handleSubmit()">
+    <div class="input-block">
+      <label for="login">Login</label>
+      <input type="text" id="login" formControlName="login" />
+    </div>
+    <div class="input-block">
+      <label for="password">Password</label>
+      <input type="password" id="password" formControlName="password" />
+    </div>
+    @if (authGroup.errors?.['invalidCredentials']) {
+      <p>{{ authGroup.errors?.['invalidCredentials'] }}</p>
+    }
+    <button type="submit" [disabled]="!authGroup.valid">Submit</button>
+  </form>
+</div>
