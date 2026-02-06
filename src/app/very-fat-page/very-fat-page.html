@@ -1,5 +1,24 @@
 @defer {
-  <p>very-fat-page works!</p>
+  <div class="container">
+    <form [formGroup]="fieldValue" (ngSubmit)="handleSubmit()" class="form">
+      <label for="field"> Введите число </label>
+      <input id="field" type="number" formControlName="value" />
+      @if (fieldValue.errors?.['invalidCredentials']) {
+        <p>{{ fieldValue.errors?.['invalidCredentials'] }}</p>
+      }
+      <button type="submit">Отправить</button>
+    </form>
+    @if (messages().length > 0) {
+      <div class="messages">
+        <h3>Отправленные сообщения ({{ messages().length }})</h3>
+        <ul>
+          @for (msg of messages(); track msg) {
+            <li>{{ msg }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
 } @loading (minimum 2s) {
   <p>Loading comments...</p>
 }
