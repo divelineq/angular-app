@@ -6,6 +6,4 @@ import { Component } from '@angular/core';
   templateUrl: './very-fat-page.html',
   styleUrl: './very-fat-page.scss',
 })
-export class VeryFatPage {
-
-}
+export class VeryFatPage {}

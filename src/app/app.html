@@ -1,14 +1,21 @@
 <main>
-  <nav>
-    <ul class="list">
-      <li class="list-item"><a routerLink="">Home</a></li>
-      <li class="list-item"><a routerLink="/public-page">Public Page</a></li>
-      <li class="list-item"><a routerLink="/private-page">Private Page</a></li>
-      <li class="list-item"><a routerLink="/very-fat-page">Very Fat Page</a></li>
-    </ul>
-    <div>
-      <a class="login" routerLink="/login">Login</a>
-    </div>
-  </nav>
+  @if (!isLoginPage) {
+    <nav>
+      <ul class="list">
+        <li class="list-item"><a routerLink="">Home</a></li>
+        <li class="list-item"><a routerLink="/public-page">Public Page</a></li>
+        <li class="list-item"><a routerLink="/private-page">Private Page</a></li>
+        <li class="list-item"><a routerLink="/very-fat-page">Very Fat Page</a></li>
+      </ul>
+      <div>
+        @if (authService.isLoggedIn()) {
+          <p>Вы авторизированны!</p>
+        } @else {
+          <a class="login" routerLink="/login">Login</a>
+        }
+      </div>
+    </nav>
+  }
+
   <router-outlet />
 </main>
