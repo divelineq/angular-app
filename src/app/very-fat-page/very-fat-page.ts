@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -20,6 +20,18 @@ export class VeryFatPage {
   fieldValue = new FormGroup({
     value: new FormControl(null, Validators.required),
   });
+
+  constructor() {
+    const saved = localStorage.getItem('veryFatPageMessages');
+
+    if (saved) {
+      this.messages.set(JSON.parse(saved));
+    }
+
+    effect(() => {
+      localStorage.setItem('veryFatPageMessages', JSON.stringify(this.messages()));
+    });
+  }
 
   handleSubmit() {
     const value = this.fieldValue.value.value;

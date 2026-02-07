@@ -9,7 +9,10 @@
       </ul>
       <div>
         @if (authService.isLoggedIn()) {
-          <p>Вы авторизированны!</p>
+          <div class="auth-container">
+            <p>Вы авторизированны!</p>
+            <button class="logout" (click)="authService.logout()">Выход</button>
+          </div>
         } @else {
           <a class="login" routerLink="/login">Login</a>
         }
