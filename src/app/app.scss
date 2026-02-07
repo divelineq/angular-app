@@ -1,9 +1,8 @@
 nav {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 1rem;
-  padding: 1rem;
   align-items: center;
+  padding: 0.25rem;
 }
 
 .list {
@@ -32,30 +31,31 @@ nav {
 .auth-container {
   display: flex;
 
-  p {
+  .login-text {
     margin: 0.2rem;
   }
-}
 
-.logout {
-  padding: 0.2rem;
-  background: var(--button-color);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
+  .logout {
+    padding: 0.2rem;
+    background: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
 
-  &:hover {
-    background: var(--button-color-hover);
-    transform: translateY(-2px);
-    box-shadow:
-      0 20px 25px -5px rgba(59, 130, 246, 0.5),
-      0 10px 10px -5px rgba(59, 130, 246, 0.1);
+    &:hover {
+      background: var(--button-color-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+  }
+
+  @media screen {
   }
 }
 
@@ -76,8 +76,42 @@ nav {
   &:hover {
     background: var(--button-color-hover);
     transform: translateY(-2px);
-    box-shadow:
-      0 20px 25px -5px rgba(59, 130, 246, 0.5),
-      0 10px 10px -5px rgba(59, 130, 246, 0.1);
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+    column-gap: 0.5rem;
+  }
+
+  .list-item {
+    flex: 1 1 45%;
+    min-width: 120px;
+  }
+
+  .list-item a {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+
+  .auth-container {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .list-item {
+    flex: 1 1 100%;
   }
 }

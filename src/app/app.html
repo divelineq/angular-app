@@ -1,4 +1,4 @@
-<main>
+<div>
   @if (!isLoginPage) {
     <nav>
       <ul class="list">
@@ -10,7 +10,7 @@
       <div>
         @if (authService.isLoggedIn()) {
           <div class="auth-container">
-            <p>Вы авторизированны!</p>
+            <p class="login-text">Вы авторизированны!</p>
             <button class="logout" (click)="authService.logout()">Выход</button>
           </div>
         } @else {
@@ -19,6 +19,5 @@
       </div>
     </nav>
   }
-
   <router-outlet />
-</main>
+</div>
